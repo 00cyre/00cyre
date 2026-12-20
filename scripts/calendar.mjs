@@ -91,7 +91,7 @@ export function renderCalendar(days) {
   });
   const total = days.reduce((sum, d) => sum + d.count, 0);
   const markup = [
-    `### ${total.toLocaleString("en-US")} contributions in the last year`,
+    "### Daily contributions",
     "",
     '<p align="center">',
     [picture("months", "99%"), ...rows, picture("legend", "99%", "Contributions per day, from violet to gold · " + ranges.join(" · "))].join("<br>\n"),
@@ -108,8 +108,13 @@ export async function refreshCalendar() {
     signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) throw new Error(`Calendar request failed (HTTP ${response.status})`);
-  const {assets, markup, total} = renderCalendar(parseCalendar(await response.text()));
-  const source = await readFile(readme, "utf8");
+  const days = parseCalendar(await response.text());
+  const {assets, markup, total} = renderCalendar(days);
+  // Give the streak card a dated URL so GitHub's image cache refreshes each day.
+  const source = (await readFile(readme, "utf8")).replace(
+    /(src="https:\/\/streak-stats\.demolab\.com\?[^"]*?&v=)\d{4}-\d{2}-\d{2}"/,
+    (_, prefix) => prefix + days.at(-1).date + '"',
+  );
   const start = "<!-- calendar:start -->", end = "<!-- calendar:end -->";
   const before = source.indexOf(start), after = source.indexOf(end);
   if (before < 0 || after < before || before !== source.lastIndexOf(start) || after !== source.lastIndexOf(end))

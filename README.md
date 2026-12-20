@@ -3,11 +3,11 @@
   <img height="170" src="assets/langs.svg" alt="Most used languages" />
 </p>
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=00cyre&theme=tokyonight&hide_border=true&border_radius=16" alt="GitHub contribution streak" />
+  <img src="https://streak-stats.demolab.com?user=00cyre&theme=tokyonight&hide_border=true&border_radius=16&locale=en&v=2026-12-20" alt="GitHub contribution streak" />
 </p>
 
 <!-- calendar:start -->
-### 7,512 contributions in the last year
+### Daily contributions
 
 <p align="center">
 <img src="assets/days/months.svg" width="99%" alt="" /><br>
